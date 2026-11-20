@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -192,12 +193,14 @@ button:hover {
 
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    padding: 40px 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    padding: 40px 5%;
+    width: 100%;
 }
 
 .product {
+    min-width: 0;
     background: #99534B;
     border-radius: 10px;
     padding: 16px;
@@ -205,6 +208,40 @@ button:hover {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+.product-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    background-color: #f7f3f0;
+    object-fit: contain;
+}
+
+.product h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: white;
+}
+
+.product-price {
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: white;
+    font-size: 18px;
+}
+
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
 .product-image {
     display: block;
     width: 100%;
@@ -324,5 +361,367 @@ footer {
 
     .login-card {
         padding: 30px 24px;
+    }
+}
+.home-page {
+    width: 100%;
+    background: white;
+    color: #222;
+}
+
+/* HERO */
+
+.home-page .home-hero {
+    background: #202020;
+    color: white;
+    min-height: 430px;
+    padding: 65px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.home-page .hero-content {
+    max-width: 500px;
+}
+
+.home-page .hero-label {
+    color: #ed1717;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.home-page .hero-content h2 {
+    font-size: 54px;
+    line-height: 1.1;
+    margin: 22px 0;
+}
+
+.home-page .hero-content h2 span {
+    color: #ed1717;
+}
+
+.home-page .hero-content p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.home-page .hero-buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.home-page .hero-button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #ed1717;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.home-page .hero-secondary {
+    color: white;
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    padding-bottom: 5px;
+}
+
+.home-page .hero-image-area {
+    width: 42%;
+    height: 330px;
+    background: #f7f3f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.home-page .hero-product-image {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+/* INFORMATION */
+
+.home-page .benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 30px 9%;
+    border-bottom: 1px solid #eee;
+    gap: 25px;
+}
+
+.home-page .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.home-page .benefit-item > span {
+    font-size: 22px;
+    color: #ed1717;
+    font-weight: bold;
+}
+
+.home-page .benefit-item h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.home-page .benefit-item p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* UTVALDA PRODUKTER */
+
+.home-page .featured-section {
+    padding: 70px 8%;
+}
+
+.home-page .section-heading {
+    margin-bottom: 30px;
+}
+
+.home-page .section-heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.home-page .section-heading h2 span {
+    color: #ed1717;
+}
+
+.home-page .section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.home-page .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-page .featured-image {
+    height: 240px;
+    background: #f7f3f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.home-page .featured-image img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.home-page .featured-image:hover img {
+    transform: scale(1.05);
+}
+
+.home-page .featured-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.home-page .featured-info h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.home-page .featured-info p {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.home-page .product-arrow {
+    color: #ed1717;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+/* KOLLEKTIONER */
+
+.home-page .collection-section {
+    padding: 65px 8%;
+    background: #f7f3f0;
+}
+
+.home-page .collection-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.home-page .collection-heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.home-page .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.home-page .collection-card {
+    height: 300px;
+    display: flex;
+    align-items: end;
+    background-color: #292929;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    text-decoration: none;
+}
+
+.home-page .collection-women {
+    background-image:
+        linear-gradient(to top, #000b, transparent),
+        url('../images/HGY Merch hoodie gray.png');
+}
+
+.home-page .collection-men {
+    background-image:
+        linear-gradient(to top, #000b, transparent),
+        url('../images/HGY Merch hoodie.png');
+}
+
+.home-page .collection-overlay {
+    color: white;
+    padding: 25px;
+}
+
+.home-page .collection-overlay span {
+    color: #ff5555;
+    font-size: 11px;
+}
+
+.home-page .collection-overlay h3 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.home-page .collection-overlay p {
+    font-size: 13px;
+}
+
+/* REA */
+
+.home-page .sale-banner {
+    margin: 65px 8%;
+    padding: 45px;
+    background: #99534B;
+    color: white;
+}
+
+.home-page .sale-content h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.home-page .sale-content p {
+    line-height: 1.7;
+    font-size: 14px;
+    max-width: 450px;
+}
+
+.home-page .sale-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 22px;
+    background: white;
+    color: #99534B;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* OM OSS */
+
+.home-page .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 65px 10%;
+    align-items: center;
+}
+
+.home-page .about-title h2 {
+    font-size: 32px;
+    margin-top: 15px;
+}
+
+.home-page .about-text p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.home-page .about-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ed1717;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* MOBIL */
+
+@media (max-width: 750px) {
+
+    .home-page .home-hero {
+        flex-direction: column;
+        padding: 45px 7%;
+    }
+
+    .home-page .hero-content h2 {
+        font-size: 40px;
+    }
+
+    .home-page .hero-image-area {
+        width: 100%;
+        height: 280px;
+    }
+
+    .home-page .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-page .collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .about-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .home-page .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .featured-image {
+        height: 260px;
     }
 }

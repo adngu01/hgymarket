@@ -1,21 +1,18 @@
 <?php
 $products = [
 
- ["name" => "HGY Hoodie", "price" => "499 kr", "image" => "images/hoodie.svg"],
-    ["name" => "HGY T-shirt", "price" => "249 kr", "image" => "images/tshirt.svg"],
-    ["name" => "HGY Keps", "price" => "199 kr", "image" => "images/cap.svg"],
-    ["name" => "HGY Sweatpants", "price" => "399 kr", "image" => "images/sweatpants.svg"],
+ 
     
-    ["name" => "HGY Dam Hoodie", "price" => "499 kr", "image" => "images/HGY Merch hoodie Gray A.png"],
-    ["name" => "HGY Tanktop grå", "price" => "199 kr", "image" => "images/HGY merch tank top gray.png"],
-    ["name" => "HGY T-shirt grå", "price" => "249 kr", "image" => "images/HGY Merch t-shirt Gray .png"],
+    ["name" => "HGY Dam Hoodie", "price" => "499 kr", "image" => "images/HGY Merch hoodie gray.png"],
+    ["name" => "HGY Tanktop grå", "price" => "199 kr", "image" => "images/HGY Merch tank gary.png"],
+    ["name" => "HGY T-shirt grå", "price" => "249 kr", "image" => "images/HGY Merch gray t-shirt.png"],
     ["name" => "HGY Sweatpants svart", "price" => "399 kr", "image" => "images/HGY Merch swet pants.png"],
-    ["name" => "HGY Sweatpants grå", "price" => "399 kr", "image" => "images/HGY Merch gray sweat.png"],
+    ["name" => "HGY Sweatpants grå", "price" => "399 kr", "image" => "images/HGY Merch gray pants.png"],
     ["name" => "HGY T-shirt svart", "price" => "249 kr", "image" => "images/HGY Merch t-shirt svart.png"],
-    ["name" => "HGY T-shirt svart classic", "price" => "249 kr", "image" => "images/HGY Merch black t .png"],
-    ["name" => "HGY Sweatpants svart classic", "price" => "399 kr", "image" => "images/HGY Merch Black sweat.png"],
+    ["name" => "HGY T-shirt svart classic", "price" => "249 kr", "image" => "images/HGY Merch shirt svart.png"],
+    ["name" => "HGY Sweatpants svart classic", "price" => "399 kr", "image" => "images/HGY Merch pants b.png"],
     ["name" => "HGY Hoodie svart", "price" => "499 kr", "image" => "images/HGY Merch hoodie.png"],
-    ["name" => "HGY Tanktop svart", "price" => "199 kr", "image" => "images/HGY Merch Black tank.png"]
+    ["name" => "HGY Tanktop svart", "price" => "199 kr", "image" => "images/HGY Merch black tank.png"]
 ];
 ?>
 
