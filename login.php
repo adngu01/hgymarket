@@ -1,3 +1,20 @@
+<?php
+session_start();
+
+// Efter att användaren har verifierats mot databasen:
+
+if ($user) {
+
+    $_SESSION["user_id"] = $user["id"];
+
+    // Kontrollera medlemskap från databasen
+    $_SESSION["is_member"] = ($user["is_member"] == 1);
+
+    header("Location: index.php");
+    exit();
+
+}
+?>
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -103,5 +120,6 @@
     <footer>
         <p>© 2026 HGY Market</p>
     </footer>
+     
 </body>
 </html>

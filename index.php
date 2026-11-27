@@ -65,26 +65,31 @@
    </header>
 
 
-   <main>
 
    <main class="sales">
 
        <section class="hero">
-           <h2>Välkommen till HGY Market</h2>
 
+    <h2>Välkommen till HGY Market</h2>
 
-           <p>
-               Här hittar du HGY:s officiella merch.
-           </p>
+    <p>
+        Här hittar du HGY:s officiella merch.
+    </p>
 
+    <a href="products.php">
+        <button>Se produkter</button>
+    </a>
 
-           <a href="products.php">
-               <button>Se produkter</button>
-           </a>
+    <!-- RÖD MEDLEMSBUBBLA -->
+    <div class="member-bubble">
+    <h2>Endast för medlemmar!</h2>
+    <p>Upptäck våra exklusiva erbjudanden på HGY Merch.</p>
+    <p>Bli medlem hos HGY Market och få tillgång till våra speciella medlemspriser!</p>
+    <a href="register.php" class="member-button">Bli medlem</a>
+    <p class="member-login">Redan medlem? <a href="login.php">Logga in här</a></p>
+</div>
 
-
-
-       </section>
+</section>
 
 
 
