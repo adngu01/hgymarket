@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Logga in på HGY Market.">
     <title>Logga in - HGY Market</title>
-    <link rel="stylesheet" href="css/style.css?v=6">
+   <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
     <header class="login-header">

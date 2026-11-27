@@ -4,7 +4,7 @@
   --brown: #99534b;
   --cream: #f8f2e8;          /* samma färg som bakgrunden i nallebilden */
   --text: #221a17;
-  --muted: #6b5f5a;
+  --muted: #a8745c;
   --line: #ece4d8;
   --white: #fff;
 
@@ -23,7 +23,7 @@
   --shadow-lift: 0 18px 32px -14px rgb(0 0 0 / 0.35);
   --shadow-red: 0 10px 24px -10px rgb(235 15 15 / 0.7);
 
-  --bear: url("../images/hgy-nalle.jpg");
+  --bear: url("../images/Teddy Bear.png");
 }
 
 /* 2. GRUND */
@@ -48,17 +48,16 @@ a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 /* 3. KNAPP */
-button {
+button:not(.favorite-button) {
   padding: 14px 30px;
   border: 0;
   border-radius: 999px;
-  background: var(--red);
   color: var(--white);
   font: inherit;
   font-family: var(--font-head);
   font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--shadow-red);
+
   transition: background 0.2s, transform 0.2s;
 }
 
@@ -217,11 +216,11 @@ details:is(:hover, :focus-within, [open]) > :is(.dropdown-menu, .dropdown-submen
 
 /* Nallen – läggs in med CSS, ingen HTML behövs */
 .hero::after {
-  content: "";
+  content: "This is HGY's mascot!";
   grid-area: bear;
   align-self: center;
   justify-self: center;
-  width: min(100%, 460px);
+  width: min(100%, 450px);
   aspect-ratio: 1;
   background: var(--bear) center / contain no-repeat;
   animation: float 6s ease-in-out infinite;
@@ -243,7 +242,10 @@ details:is(:hover, :focus-within, [open]) > :is(.dropdown-menu, .dropdown-submen
   margin: 0 auto 20px;
   border: 3px solid var(--red);
   border-radius: 50%;
-  background: var(--bear) 50% 18% / 190% no-repeat var(--cream);
+ background: var(--bear) 50% 18% / 190% no-repeat var(--cream);
+  background-size: 75%;
+background-position: center;
+background-repeat: no-repeat;
 }
 
 .welcome h2 { margin-bottom: 10px; font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem); }
@@ -272,6 +274,7 @@ details:is(:hover, :focus-within, [open]) > :is(.dropdown-menu, .dropdown-submen
 }
 
 .product {
+    position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -301,7 +304,7 @@ details:is(:hover, :focus-within, [open]) > :is(.dropdown-menu, .dropdown-submen
 
 .product h2 { padding: 0 6px; margin-bottom: 4px; font-size: 1.15rem; font-weight: 700; }
 .product-price { padding: 0 6px; margin-bottom: 14px; font-size: var(--fs-md); font-weight: 700; opacity: 0.9; }
-.product button { width: 100%; margin-top: auto; box-shadow: none; }
+.product button:not(.favorite-button) {  width: 100%; margin-top: auto; box-shadow: none; }
 
 /* 8. LOGGA IN & REGISTRERA */
 .login-page { display: grid; place-items: center; padding: 56px 20px; background: var(--cream); }
@@ -316,14 +319,17 @@ details:is(:hover, :focus-within, [open]) > :is(.dropdown-menu, .dropdown-submen
 }
 
 .login-card::before {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 16px;
-  border: 3px solid var(--white);
-  border-radius: 50%;
-  background: var(--bear) 50% 18% / 190% no-repeat var(--cream);
+    content: "";
+    display: block;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--red);
+    border-radius: 50%;
+   background: var(--bear) 50% 18% / 190% no-repeat var(--cream);
+  background-size: 75%;
+background-position: center;
+background-repeat: no-repeat;
 }
 
 .login-card h2 { margin-bottom: 8px; font-size: 1.875rem; text-align: center; }
@@ -408,4 +414,177 @@ footer p + p { margin-top: 2px; opacity: 0.85; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* TA BORT DEN RÖDA OVALEN BAKOM FAVORITHJÄRTAT */
+.product .favorite-button {
+    all: unset;
+
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+
+    width: 35px !important;
+    min-width: 35px !important;
+    height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    color: transparent;
+    -webkit-text-stroke: 1.5px white;
+
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* När man håller musen över hjärtat */
+button:not(.favorite-button):hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: none !important;
+}
+
+/* När hjärtat är gillat */
+.product .favorite-button.active {
+    background: transparent !important;
+    color: white !important;
+    -webkit-text-stroke: 1px white;
+}
+
+button:not(.favorite-button) {
+  padding: 14px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font: inherit;
+  font-family: var(--font-head);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero > a {
+  grid-area: cta;
+  justify-self: start;
+  align-self: start;
+
+  padding: 14px 30px;
+  background: var(--red);
+  color: white;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero > a:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+/* VARUKORG */
+
+.cart-page {
+    padding: 50px 20px;
+    background: var(--cream);
+    min-height: 60vh;
+}
+
+.cart-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.cart-container h2 {
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h3 {
+    margin-bottom: 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.quantity-controls button {
+    padding: 5px 12px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.remove-cart-item {
+    background: transparent !important;
+    color: var(--red) !important;
+    padding: 0 !important;
+    text-decoration: underline;
+    box-shadow: none !important;
+}
+
+.cart-summary {
+    margin-top: 25px;
+    text-align: right;
+}
+
+.cart-summary h3 {
+    margin-bottom: 20px;
+}
+
+.continue-shopping {
+    display: inline-block;
+    margin-right: 10px;
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.checkout-button {
+    background: var(--red);
+    color: white;
+}
+
+.checkout-button:hover {
+    background: var(--red-dark);
 }
